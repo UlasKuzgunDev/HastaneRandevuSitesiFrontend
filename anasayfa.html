@@ -3,9 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Hastane E-Randevu Sistemi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <header>
+        <h1>Hastane E-Randevu Sistemi</h1>
+        <nav>
+            <ul>
+                <li><a href="anasayfa.html">Ana Sayfa</a></li>
+                <li><a href="#randevu-al">Randevu Al</a></li>
+                <li><a href="#randevularim">Randevularım</a></li>
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+        </nav>
+        <div>
+            <a href="girisyap.html">Giriş Yap</a>
+            <a href="kaydol.html">Kaydol</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="karsilama">
+            <h2>Sağlığınız İçin Hızlı ve Kolay Randevu</h2>
+            <p>Online randevunuzu birkaç adımda oluşturun.</p>
+            <a href="#randevu-al">Hemen Randevu Al</a>
+        </section>
+
+        <section id="randevu-al">
+            <h2>Randevu Ara</h2>
+            <form action="#" method="get">
+                <label for="il">İl</label>
+                <select id="il" name="il">
+                    <option value="">Seçiniz</option>
+                </select>
+
+                <label for="hastane">Hastane</label>
+                <select id="hastane" name="hastane">
+                    <option value="">Seçiniz</option>
+                </select>
+
+                <label for="poliklinik">Poliklinik</label>
+                <select id="poliklinik" name="poliklinik">
+                    <option value="">Seçiniz</option>
+                </select>
+
+                <label for="doktor">Doktor</label>
+                <select id="doktor" name="doktor">
+                    <option value="">Seçiniz</option>
+                </select>
+
+                <label for="tarih">Tarih</label>
+                <input type="date" id="tarih" name="tarih">
+
+                <button type="submit">Randevu Ara</button>
+            </form>
+        </section>
+
+        <section id="hizmetler">
+            <h2>Hizmetlerimiz</h2>
+            <ul>
+                <li>
+                    <h3>Randevu Alma</h3>
+                    <p>Poliklinik ve doktor seçerek randevu alın.</p>
+                </li>
+                <li>
+                    <h3>Randevu İptali</h3>
+                    <p>Mevcut randevularınızı iptal edin veya değiştirin.</p>
+                </li>
+                <li>
+                    <h3>Geçmiş Randevular</h3>
+                    <p>Önceki randevularınızı görüntüleyin.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="randevularim">
+            <h2>Yaklaşan Randevularım</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tarih</th>
+                        <th>Saat</th>
+                        <th>Hastane</th>
+                        <th>Poliklinik</th>
+                        <th>Doktor</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><button type="button">İptal Et</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="hakkimizda">
+            <h2>Hakkımızda</h2>
+            <p>Hastane e-randevu sistemi hakkında bilgi.</p>
+        </section>
+    </main>
+
+    <footer id="iletisim">
+        <h2>İletişim</h2>
+        <address>
+            <p>Adres: </p>
+            <p>Telefon: </p>
+            <p>E-posta: </p>
+        </address>
+        <p>&copy; 2026 Hastane E-Randevu Sistemi</p>
+    </footer>
 </body>
 </html>

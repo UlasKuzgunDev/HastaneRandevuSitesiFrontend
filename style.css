@@ -1,0 +1,16 @@
+:root {
+    /* Ana renkler */
+    --color-primary: #3B82F6;
+    --color-primary-dark: #2563EB;
+    --color-primary-darker: #1E3A8A;
+    --color-accent: #00f2fe;
+
+    /* Nötr renkler */
+    --color-white: white;
+    --color-surface: rgba(254, 254, 254, 0.712);
+    --color-surface-hover: #f1f1f1;
+    --color-border: #ccc;
+
+    /* Gradyan */
+    --gradient-main: linear-gradient(to right, var(--color-primary-dark), var(--color-accent));
+}
