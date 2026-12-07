@@ -1,6 +1,6 @@
-# Klinik Randevu Portalı
+# E-Randevu Portalı
 
-Ege Üniversitesi Tire Kutsan MYO Web Editörü dersi final projesi. Özel bir klinik veya poliklinik için kullanıcıların poliklinik ve doktor arayabildiği, takvim üzerinden uygun saati seçip randevu oluşturabildiği ve aldığı randevuları profilinden takip edebildiği web uygulaması.
+Ege Üniversitesi Tire Kutsan MYO Web Editörü dersi final projesi. Özel bir hastane klinik veya poliklinik için kullanıcıların poliklinik ve doktor arayabildiği, takvim üzerinden uygun saati seçip randevu oluşturabildiği ve aldığı randevuları profilinden takip edebildiği web uygulaması.
 
 ## Hazırlayanlar
 
