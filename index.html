@@ -39,5 +39,14 @@
     </header>
     <div id="randevu-alani"></div>
     <footer></footer>
+    <script>
+        $(document).ready(function(){
+            const kullanicilar = JSON.parse(localStorage.getItem("kullanicilar")) || [];
+            if(!kullanicilar.some(k => k.kullaniciAdi === "admin")){
+                kullanicilar.push({kullaniciAdi: "admin", sifre: "admin"});
+                localStorage.setItem("kullanicilar", JSON.stringify(kullanicilar));
+            }
+        })
+    </script>
 </body>
 </html>
