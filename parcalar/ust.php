@@ -1,0 +1,32 @@
+<?php
+session_start();
+
+if (!isset($sayfabasligi)) {
+    $sayfabasligi = "Klinik E-Randevu Portalı";
+}
+?>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $sayfabasligi; ?></title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="kapsayici">
+            <a href="index.php" class="klinikadi">Klinik E-Randevu Portalı</a>
+            <nav>
+                <a href="index.php">Ana Sayfa</a>
+                <a href="doktorlar.php">Randevu Al</a>
+                <?php // oturum durumuna gore menu gosterimi ?>
+                <?php if (isset($_SESSION["kullanici"])) { ?>
+                    <a href="profil.php">Profilim</a>
+                    <a href="cikis.php" class="buton">Çıkış</a>
+                <?php } else { ?>
+                    <a href="girisyap.php" class="buton">Giriş Yap</a>
+                <?php } ?>
+            </nav>
+        </div>
+    </header>
