@@ -1,0 +1,28 @@
+[
+    {
+        "kod": "KRP-5069",
+        "doktorid": 2,
+        "doktor": "Uzm. Dr. Nalan Demir",
+        "sube": "Batı Şubesi",
+        "birim": "Dahiliye",
+        "tarih": "17.12.2026",
+        "saat": "16:00",
+        "adsoyad": "aaaa",
+        "tcno": "12345678790",
+        "telefon": "05123456789",
+        "eposta": "aa@gmail.com"
+    },
+    {
+        "kod": "KRP-6715",
+        "doktorid": 2,
+        "doktor": "Uzm. Dr. Nalan Demir",
+        "sube": "Batı Şubesi",
+        "birim": "Dahiliye",
+        "tarih": "17.12.2026",
+        "saat": "16:00",
+        "adsoyad": "aaaa",
+        "tcno": "12345678790",
+        "telefon": "05123456789",
+        "eposta": "aa@gmail.com"
+    }
+]
