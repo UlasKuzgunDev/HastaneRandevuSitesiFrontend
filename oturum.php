@@ -2,28 +2,38 @@
 session_start();
 
 if (isset($_GET["demo"]) && $_GET["demo"] == "1") {
-    $_SESSION["kullanici"] = "Demo Kullanıcı";
+    $_SESSION["kullanici"] = [
+        "adsoyad" => "Örnek Kullanıcı",
+        "eposta" => "ornek@klinikrandevu.example"
+    ];
     header("Location: index.php");
     exit;
 }
 
-// formdan gelen kullanici bilgisini oturuma kaydet
+// formdan gelen eposta ve adsoyad bilgisini oturuma kaydet
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $kullanici = "";
+    $eposta = "";
+    $adsoyad = "";
 
-    if (isset($_POST["isim"]) && trim($_POST["isim"]) != "") {
-        $kullanici = trim($_POST["isim"]);
-        if (isset($_POST["soyisim"]) && trim($_POST["soyisim"]) != "") {
-            $kullanici = $kullanici . " " . trim($_POST["soyisim"]);
-        }
-    } elseif (isset($_POST["email"]) && trim($_POST["email"]) != "") {
-        $kullanici = trim($_POST["email"]);
-    } elseif (isset($_POST["kullanici"]) && trim($_POST["kullanici"]) != "") {
-        $kullanici = trim($_POST["kullanici"]);
+    if (isset($_POST["eposta"])) {
+        $eposta = trim($_POST["eposta"]);
     }
 
-    if ($kullanici != "") {
-        $_SESSION["kullanici"] = $kullanici;
+    if (isset($_POST["adsoyad"])) {
+        $adsoyad = trim($_POST["adsoyad"]);
+    }
+
+    if ($eposta != "") {
+        if ($adsoyad == "") {
+            $parcalar = explode("@", $eposta);
+            $adsoyad = ucfirst($parcalar[0]);
+        }
+
+        $_SESSION["kullanici"] = [
+            "adsoyad" => $adsoyad,
+            "eposta" => $eposta
+        ];
+
         header("Location: index.php");
         exit;
     }

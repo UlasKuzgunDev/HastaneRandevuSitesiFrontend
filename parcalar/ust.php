@@ -21,7 +21,8 @@ if (!isset($sayfabasligi)) {
                 <a href="index.php">Ana Sayfa</a>
                 <a href="doktorlar.php">Randevu Al</a>
                 <?php // oturum durumuna gore menu gosterimi ?>
-                <?php if (isset($_SESSION["kullanici"])) { ?>
+                <?php if (isset($_SESSION["kullanici"]) && is_array($_SESSION["kullanici"])) { ?>
+                    <span><?php echo htmlspecialchars($_SESSION["kullanici"]["adsoyad"]); ?></span>
                     <a href="profil.php">Profilim</a>
                     <a href="cikis.php" class="buton">Çıkış</a>
                 <?php } else { ?>

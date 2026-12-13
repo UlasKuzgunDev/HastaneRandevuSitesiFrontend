@@ -101,14 +101,13 @@
     </style>
 </head>
 <body>
-    <a href="index.html" id="anasayfa-link"><i class="fa-solid fa-house" style="color: var(--color-primary-darker);"></i>Ana Sayfaya</a>
+    <a href="index.php" id="anasayfa-link"><i class="fa-solid fa-house" style="color: var(--color-primary-darker);"></i>Ana Sayfaya</a>
     <div id="container">
         <h1>Kayıt Ol</h1>
-            <form>
-                <input id="isim" type="text" placeholder="İsim" name="isim">
-                <input id="soyisim" type="text" placeholder="Soyisim" name="soyisim">
-                <input id="email" type="email" placeholder="Email" name="email">
-                <input id="sifre" type="password" placeholder="Şifre" name="sifre">
+            <form action="oturum.php" method="post">
+                <input id="isim" type="text" placeholder="Ad Soyad" name="adsoyad" required>
+                <input id="email" type="email" placeholder="Email" name="eposta" required>
+                <input id="sifre" type="password" placeholder="Şifre" name="sifre" required>
                 <input id="sifre-tekrar" type="password" placeholder="Şifre Tekrar" name="sifre-tekrar">
                 <button type="submit">Kayıt Ol</button>
             </form>

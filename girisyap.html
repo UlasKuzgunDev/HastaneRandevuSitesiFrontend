@@ -101,12 +101,12 @@
     </style>
 </head>
 <body>
-    <a href="index.html" id="anasayfa-link"><i class="fa-solid fa-house" style="color: var(--color-primary-darker);"></i>Ana Sayfaya</a>
+    <a href="index.php" id="anasayfa-link"><i class="fa-solid fa-house" style="color: var(--color-primary-darker);"></i>Ana Sayfaya</a>
     <div id="container">
         <h1>Giriş Yap</h1>
-            <form>
-                <input id="email" type="email" placeholder="Email" name="email">
-                <input id="sifre" type="password" placeholder="Şifre" name="sifre">
+            <form action="oturum.php" method="post">
+                <input id="email" type="email" placeholder="Email" name="eposta" required>
+                <input id="sifre" type="password" placeholder="Şifre" name="sifre" required>
                 <button type="submit">Oturum Aç</button>
             </form>
             <p>Hesabınız yok mu?</p><a id="kaydol-link" href="kaydol.html">Hesap oluştur.</a>
