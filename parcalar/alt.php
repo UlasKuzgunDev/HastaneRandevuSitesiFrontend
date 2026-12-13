@@ -17,5 +17,6 @@
             <p>2026 Klinik Randevu Portalı - Tüm hakları saklıdır.</p>
         </div>
     </footer>
+    <script src="js/script.js"></script>
 </body>
 </html>
