@@ -25,7 +25,7 @@ if (!isset($sayfabasligi)) {
                     <a href="profil.php">Profilim</a>
                     <a href="cikis.php" class="buton">Çıkış</a>
                 <?php } else { ?>
-                    <a href="girisyap.php" class="buton">Giriş Yap</a>
+                    <a href="girisyap.html" class="buton">Giriş Yap</a>
                 <?php } ?>
             </nav>
         </div>
