@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (!isset($_SESSION["kullanici"]) || !is_array($_SESSION["kullanici"])) {
+if (!isset($_SESSION["kullanici"])) {
     header("Location: girisyap.html");
     exit;
 }
@@ -14,7 +14,7 @@ $randevulistesi = [];
 if (file_exists($dosya)) {
     $icerik = file_get_contents($dosya);
     $cozulen = json_decode($icerik, true);
-    if (is_array($cozulen)) {
+    if ($cozulen) {
         $randevulistesi = $cozulen;
     }
 }
@@ -46,12 +46,13 @@ foreach ($randevulistesi as $kayit) {
 
 $adparca = explode(" ", trim($kullanici["adsoyad"]));
 if (count($adparca) >= 2) {
-    $basharf = strtoupper(substr($adparca[0], 0, 1) . substr($adparca[1], 0, 1));
+    $basharf = mb_strtoupper(mb_substr($adparca[0], 0, 1, "UTF-8") . mb_substr($adparca[1], 0, 1, "UTF-8"), "UTF-8");
 } else {
-    $basharf = strtoupper(substr($adparca[0], 0, 1));
+    $basharf = mb_strtoupper(mb_substr($adparca[0], 0, 1, "UTF-8"), "UTF-8");
 }
 
 $sayfabasligi = "Profilim - Klinik E-Randevu Portalı";
+$sayfaaciklama = "Kullanıcı profil bilgileri ve alınan klinik randevuları.";
 include "parcalar/ust.php";
 ?>
 
@@ -75,11 +76,11 @@ include "parcalar/ust.php";
 
             <section class="randevularim">
                 <h2>Randevularım</h2>
-                <p>Aktif randevularınızı buradan takip edebilir veya tek tıkla iptal edebilirsiniz.</p>
+                <p>Aldığınız randevular aşağıda listelenir.</p>
 
                 <?php if (count($benimrandevularim) == 0) { ?>
                     <div class="boskutu">
-                        <p>Henüz aktif bir randevunuz bulunmuyor.</p>
+                        <p>Aktif randevunuz bulunmuyor.</p>
                         <a href="doktorlar.php" class="buton">Randevu Al</a>
                     </div>
                 <?php } else { ?>
@@ -87,13 +88,13 @@ include "parcalar/ust.php";
                         <?php foreach ($benimrandevularim as $randevu) { ?>
                             <article class="randevukarti">
                                 <div class="randevuust">
-                                    <span><?php echo htmlspecialchars($randevu["kod"]); ?></span>
-                                    <strong><?php echo htmlspecialchars($randevu["tarih"] . " - " . $randevu["saat"]); ?></strong>
+                                    <span><?php echo $randevu["kod"]; ?></span>
+                                    <strong><?php echo $randevu["tarih"] . " - " . $randevu["saat"]; ?></strong>
                                 </div>
-                                <h3><?php echo htmlspecialchars($randevu["doktor"]); ?></h3>
-                                <p><?php echo htmlspecialchars($randevu["sube"] . " / " . $randevu["birim"]); ?></p>
+                                <h3><?php echo $randevu["doktor"]; ?></h3>
+                                <p><?php echo $randevu["sube"] . " / " . $randevu["birim"]; ?></p>
                                 <form action="profil.php" method="post">
-                                    <input type="hidden" name="iptalkod" value="<?php echo htmlspecialchars($randevu["kod"]); ?>">
+                                    <input type="hidden" name="iptalkod" value="<?php echo $randevu["kod"]; ?>">
                                     <button type="submit" class="iptalbuton">Randevuyu İptal Et</button>
                                 </form>
                             </article>

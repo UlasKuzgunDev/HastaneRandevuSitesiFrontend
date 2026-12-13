@@ -1,5 +1,6 @@
 <?php
 $sayfabasligi = "Ana Sayfa - Klinik E-Randevu Portalı";
+$sayfaaciklama = "Klinik E-Randevu Portalı ana sayfası, poliklinik bilgileri ve güncel klinik duyuruları.";
 include "parcalar/ust.php";
 ?>
 

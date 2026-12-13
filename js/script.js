@@ -54,11 +54,11 @@ if (subesecim && birimsecim && aramakutusu) {
     }
 }
 
-
-// tarih saat secimi ve form kontrolu
+// tarih saat secimi, dolu saat kontrolu ve form dogrulama
 var randevuform = document.getElementById("randevuform");
 
 if (randevuform) {
+    var randevupanel = document.getElementById("randevupanel");
     var gunkutulari = document.querySelectorAll(".gunkutu");
     var saatbutonlari = document.querySelectorAll(".saatbuton");
     var secilentarih = document.getElementById("secilentarih");
@@ -67,11 +67,39 @@ if (randevuform) {
     var formhata = document.getElementById("formhata");
     var tcno = document.getElementById("tcno");
 
+    var alinanmetin = "";
+    if (randevupanel) {
+        alinanmetin = randevupanel.getAttribute("data-alinanlar");
+    }
+    var dolular = [];
+    if (alinanmetin != "") {
+        dolular = alinanmetin.split(",");
+    }
+
     function secimyaziguncelle() {
         if (secilensaat.value != "") {
-            secimbilgi.textContent = "Seçilen Tarih: " + secilentarih.value + " — Saat: " + secilensaat.value;
+            secimbilgi.textContent = "Seçilen Tarih: " + secilentarih.value + " - Saat: " + secilensaat.value;
         } else {
-            secimbilgi.textContent = "Seçilen Tarih: " + secilentarih.value + " — Saat henüz seçilmedi.";
+            secimbilgi.textContent = "Seçilen Tarih: " + secilentarih.value + " - Saat seçilmedi.";
+        }
+    }
+
+    function saatguncelle() {
+        for (var i = 0; i < saatbutonlari.length; i++) {
+            var buton = saatbutonlari[i];
+            var sabitdolu = (buton.getAttribute("data-sabitdolu") == "1");
+            var aranan = secilentarih.value + "|" + buton.getAttribute("data-saat");
+            var kayitdolu = (dolular.indexOf(aranan) != -1);
+
+            if (sabitdolu || kayitdolu) {
+                buton.disabled = true;
+                buton.classList.remove("aktif");
+                if (secilensaat.value == buton.getAttribute("data-saat")) {
+                    secilensaat.value = "";
+                }
+            } else {
+                buton.disabled = false;
+            }
         }
     }
 
@@ -82,6 +110,7 @@ if (randevuform) {
             }
             this.classList.add("aktif");
             secilentarih.value = this.getAttribute("data-tarih");
+            saatguncelle();
             secimyaziguncelle();
         });
     }
@@ -104,7 +133,7 @@ if (randevuform) {
     randevuform.addEventListener("submit", function (olay) {
         if (secilentarih.value == "" || secilensaat.value == "") {
             olay.preventDefault();
-            formhata.textContent = "Randevu oluşturmak için önce bir saat seçmelisiniz.";
+            formhata.textContent = "Lütfen bir saat seçin.";
             formhata.hidden = false;
             return;
         }
@@ -112,7 +141,7 @@ if (randevuform) {
         var tcdeger = tcno.value.trim();
         if (tcdeger.length != 11 || isNaN(tcdeger)) {
             olay.preventDefault();
-            formhata.textContent = "T.C. Kimlik No 11 haneli rakamlardan oluşmalıdır.";
+            formhata.textContent = "T.C. Kimlik No 11 rakamdan oluşmalıdır.";
             formhata.hidden = false;
         }
     });

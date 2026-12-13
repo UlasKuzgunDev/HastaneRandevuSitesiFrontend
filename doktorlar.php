@@ -1,5 +1,6 @@
 <?php
 $sayfabasligi = "Doktor Seçimi - Klinik E-Randevu Portalı";
+$sayfaaciklama = "Şube, poliklinik ve doktor adına göre arama yapıp randevu için hekim seçin.";
 include "parcalar/ust.php";
 include "veriler/doktorlar.php";
 ?>
@@ -14,14 +15,14 @@ include "veriler/doktorlar.php";
 
         <section class="filtreler">
             <h1>Branş ve Doktor Seçimi</h1>
-            <p>Şube, poliklinik veya hastalık adına göre arama yaparak size uygun hekimi seçebilirsiniz.</p>
+            <p>Şube, poliklinik veya doktor adına göre filtreleme yapabilirsiniz.</p>
             <div class="filtrealan">
                 <div>
                     <label for="subesecim">Şube</label>
                     <select id="subesecim">
                         <option value="">Tüm Şubeler</option>
                         <?php foreach ($subeler as $sube) { ?>
-                            <option value="<?php echo htmlspecialchars($sube); ?>"><?php echo htmlspecialchars($sube); ?></option>
+                            <option value="<?php echo $sube; ?>"><?php echo $sube; ?></option>
                         <?php } ?>
                     </select>
                 </div>
@@ -30,7 +31,7 @@ include "veriler/doktorlar.php";
                     <select id="birimsecim">
                         <option value="">Tüm Poliklinikler</option>
                         <?php foreach ($birimler as $birim) { ?>
-                            <option value="<?php echo htmlspecialchars($birim); ?>"><?php echo htmlspecialchars($birim); ?></option>
+                            <option value="<?php echo $birim; ?>"><?php echo $birim; ?></option>
                         <?php } ?>
                     </select>
                 </div>
@@ -42,7 +43,7 @@ include "veriler/doktorlar.php";
             <p id="sonucbilgi">Toplam <?php echo count($doktorlar); ?> doktor listeleniyor.</p>
         </section>
 
-        <section class="doktorlistesi" id="doktorlistesi">
+        <section class="doktorlistesi">
             <?php // doktor kartlarini dizi uzerinden listele ?>
             <?php foreach ($doktorlar as $doktor) { ?>
                 <?php
@@ -51,24 +52,24 @@ include "veriler/doktorlar.php";
                 $aramametni = $doktor["unvan"] . " " . $doktor["adsoyad"] . " " . $doktor["sube"] . " " . $doktor["birim"] . " " . $doktor["ilgialanlari"];
                 ?>
                 <article class="doktorkarti"
-                    data-sube="<?php echo htmlspecialchars($doktor["sube"]); ?>"
-                    data-birim="<?php echo htmlspecialchars($doktor["birim"]); ?>"
-                    data-arama="<?php echo htmlspecialchars($aramametni); ?>">
+                    data-sube="<?php echo $doktor["sube"]; ?>"
+                    data-birim="<?php echo $doktor["birim"]; ?>"
+                    data-arama="<?php echo $aramametni; ?>">
                     <div class="doktorust">
-                        <div class="avatar"><?php echo htmlspecialchars($basharf); ?></div>
+                        <div class="avatar"><?php echo $basharf; ?></div>
                         <div>
-                            <span><?php echo htmlspecialchars($doktor["unvan"]); ?></span>
-                            <h3><?php echo htmlspecialchars($doktor["adsoyad"]); ?></h3>
-                            <p><?php echo htmlspecialchars($doktor["sube"]); ?> / <?php echo htmlspecialchars($doktor["birim"]); ?></p>
+                            <span><?php echo $doktor["unvan"]; ?></span>
+                            <h3><?php echo $doktor["adsoyad"]; ?></h3>
+                            <p><?php echo $doktor["sube"]; ?> / <?php echo $doktor["birim"]; ?></p>
                         </div>
                     </div>
-                    <p><strong>İlgi Alanları:</strong> <?php echo htmlspecialchars($doktor["ilgialanlari"]); ?></p>
+                    <p><strong>İlgi Alanları:</strong> <?php echo $doktor["ilgialanlari"]; ?></p>
                     <a href="doktor-detay.php?id=<?php echo $doktor["id"]; ?>" class="buton">Randevu Al</a>
                 </article>
             <?php } ?>
         </section>
 
-        <p id="bosmesaj" hidden>Seçtiğiniz kriterlere uygun doktor bulunamadı.</p>
+        <p id="bosmesaj" hidden>Aradığınız kriterlere uygun doktor bulunamadı.</p>
     </main>
 
 <?php

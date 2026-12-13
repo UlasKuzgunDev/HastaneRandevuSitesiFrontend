@@ -1,15 +1,6 @@
 <?php
 session_start();
 
-if (isset($_GET["demo"]) && $_GET["demo"] == "1") {
-    $_SESSION["kullanici"] = [
-        "adsoyad" => "Örnek Kullanıcı",
-        "eposta" => "ornek@klinikrandevu.example"
-    ];
-    header("Location: index.php");
-    exit;
-}
-
 // formdan gelen eposta ve adsoyad bilgisini oturuma kaydet
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $eposta = "";

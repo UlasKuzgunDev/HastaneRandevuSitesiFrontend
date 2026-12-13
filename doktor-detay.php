@@ -19,6 +19,7 @@ if ($secilendoktor == null) {
 }
 
 $sayfabasligi = $secilendoktor["unvan"] . " " . $secilendoktor["adsoyad"] . " - Klinik E-Randevu Portalı";
+$sayfaaciklama = $secilendoktor["unvan"] . " " . $secilendoktor["adsoyad"] . " (" . $secilendoktor["birim"] . ") için tarih ve saat seçerek randevu alın.";
 include "parcalar/ust.php";
 
 $adparca = explode(" ", $secilendoktor["adsoyad"]);
@@ -39,12 +40,28 @@ for ($i = 0; $i < 5; $i++) {
     ];
 }
 
+// bu doktora daha once alinmis tarih ve saatleri json dosyasindan oku
+$alinanlar = [];
+$dosya = "veriler/randevular.json";
+if (file_exists($dosya)) {
+    $icerik = file_get_contents($dosya);
+    $kayitlar = json_decode($icerik, true);
+    if ($kayitlar) {
+        foreach ($kayitlar as $kayit) {
+            if ($kayit["doktorid"] == $secilendoktor["id"]) {
+                $alinanlar[] = $kayit["tarih"] . "|" . $kayit["saat"];
+            }
+        }
+    }
+}
+
+$ilkgun = $gunler[0]["deger"];
 $sabahsaatleri = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30"];
 $oglesaatleri = ["13:30", "14:00", "14:30", "15:00", "15:30", "16:00"];
 
 $varsayilanad = "";
 $varsayilaneposta = "";
-if (isset($_SESSION["kullanici"]) && is_array($_SESSION["kullanici"])) {
+if (isset($_SESSION["kullanici"])) {
     $varsayilanad = $_SESSION["kullanici"]["adsoyad"];
     $varsayilaneposta = $_SESSION["kullanici"]["eposta"];
 }
@@ -61,34 +78,34 @@ if (isset($_SESSION["kullanici"]) && is_array($_SESSION["kullanici"])) {
         <div class="detayduzen">
             <section class="doktorprofil">
                 <div class="doktorust">
-                    <div class="avatar"><?php echo htmlspecialchars($basharf); ?></div>
+                    <div class="avatar"><?php echo $basharf; ?></div>
                     <div>
-                        <span><?php echo htmlspecialchars($secilendoktor["unvan"]); ?></span>
-                        <h1><?php echo htmlspecialchars($secilendoktor["adsoyad"]); ?></h1>
-                        <p><?php echo htmlspecialchars($secilendoktor["sube"]); ?> / <?php echo htmlspecialchars($secilendoktor["birim"]); ?></p>
+                        <span><?php echo $secilendoktor["unvan"]; ?></span>
+                        <h1><?php echo $secilendoktor["adsoyad"]; ?></h1>
+                        <p><?php echo $secilendoktor["sube"]; ?> / <?php echo $secilendoktor["birim"]; ?></p>
                     </div>
                 </div>
 
                 <h2>İlgi Alanları</h2>
                 <div class="etiketler">
                     <?php foreach ($ilgiler as $ilgi) { ?>
-                        <span><?php echo htmlspecialchars(trim($ilgi)); ?></span>
+                        <span><?php echo trim($ilgi); ?></span>
                     <?php } ?>
                 </div>
 
                 <h2>Hekim Özgeçmişi</h2>
-                <p><?php echo htmlspecialchars($secilendoktor["ozgecmis"]); ?></p>
+                <p><?php echo $secilendoktor["ozgecmis"]; ?></p>
 
                 <a href="doktorlar.php">← Doktor Listesine Dön</a>
             </section>
 
-            <section class="randevupanel">
+            <section class="randevupanel" id="randevupanel" data-alinanlar="<?php echo implode(",", $alinanlar); ?>">
                 <h2>Tarih ve Saat Seçimi</h2>
-                <p>Önce muayene gününü, ardından uygun bir saati seçiniz.</p>
+                <p>Tarih ve uygun bir saat seçin.</p>
 
                 <div class="gunkutulari">
-                    <?php foreach ($gunler as $index => $gun) { ?>
-                        <button type="button" class="gunkutu<?php if ($index == 0) { echo " aktif"; } ?>" data-tarih="<?php echo $gun["deger"]; ?>">
+                    <?php foreach ($gunler as $sira => $gun) { ?>
+                        <button type="button" class="gunkutu<?php if ($sira == 0) { echo " aktif"; } ?>" data-tarih="<?php echo $gun["deger"]; ?>">
                             <strong><?php echo $gun["gunno"] . " " . $gun["ay"]; ?></strong>
                             <span><?php echo $gun["gunadi"]; ?></span>
                         </button>
@@ -98,8 +115,11 @@ if (isset($_SESSION["kullanici"]) && is_array($_SESSION["kullanici"])) {
                 <h3>Sabah</h3>
                 <div class="saatler">
                     <?php foreach ($sabahsaatleri as $saat) { ?>
-                        <?php $dolumu = in_array($saat, $secilendoktor["dolusaatler"]); ?>
-                        <button type="button" class="saatbuton" data-saat="<?php echo $saat; ?>"<?php if ($dolumu) { echo " disabled"; } ?>>
+                        <?php
+                        $sabitdolu = in_array($saat, $secilendoktor["dolusaatler"]);
+                        $kayitdolu = in_array($ilkgun . "|" . $saat, $alinanlar);
+                        ?>
+                        <button type="button" class="saatbuton" data-saat="<?php echo $saat; ?>"<?php if ($sabitdolu) { echo ' data-sabitdolu="1"'; } ?><?php if ($sabitdolu || $kayitdolu) { echo " disabled"; } ?>>
                             <?php echo $saat; ?>
                         </button>
                     <?php } ?>
@@ -108,21 +128,24 @@ if (isset($_SESSION["kullanici"]) && is_array($_SESSION["kullanici"])) {
                 <h3>Öğleden Sonra</h3>
                 <div class="saatler">
                     <?php foreach ($oglesaatleri as $saat) { ?>
-                        <?php $dolumu = in_array($saat, $secilendoktor["dolusaatler"]); ?>
-                        <button type="button" class="saatbuton" data-saat="<?php echo $saat; ?>"<?php if ($dolumu) { echo " disabled"; } ?>>
+                        <?php
+                        $sabitdolu = in_array($saat, $secilendoktor["dolusaatler"]);
+                        $kayitdolu = in_array($ilkgun . "|" . $saat, $alinanlar);
+                        ?>
+                        <button type="button" class="saatbuton" data-saat="<?php echo $saat; ?>"<?php if ($sabitdolu) { echo ' data-sabitdolu="1"'; } ?><?php if ($sabitdolu || $kayitdolu) { echo " disabled"; } ?>>
                             <?php echo $saat; ?>
                         </button>
                     <?php } ?>
                 </div>
 
-                <p id="secimbilgi">Seçilen Tarih: <?php echo $gunler[0]["deger"]; ?> — Saat henüz seçilmedi.</p>
+                <p id="secimbilgi">Seçilen Tarih: <?php echo $ilkgun; ?> - Saat seçilmedi.</p>
             </section>
         </div>
 
         <section class="hastaform">
             <form id="randevuform" action="ozet.php" method="post">
                 <input type="hidden" name="doktorid" value="<?php echo $secilendoktor["id"]; ?>">
-                <input type="hidden" name="tarih" id="secilentarih" value="<?php echo $gunler[0]["deger"]; ?>">
+                <input type="hidden" name="tarih" id="secilentarih" value="<?php echo $ilkgun; ?>">
                 <input type="hidden" name="saat" id="secilensaat" value="">
 
                 <fieldset>
@@ -134,7 +157,7 @@ if (isset($_SESSION["kullanici"]) && is_array($_SESSION["kullanici"])) {
                         </div>
                         <div>
                             <label for="tcno">T.C. Kimlik No</label>
-                            <input type="text" id="tcno" name="tcno" maxlength="11" pattern="[0-9]{11}" placeholder="11 haneli T.C. kimlik no" required>
+                            <input type="text" id="tcno" name="tcno" maxlength="11" pattern="[0-9]{11}" inputmode="numeric" placeholder="11 haneli T.C. kimlik no" required>
                         </div>
                         <div>
                             <label for="telefon">Telefon</label>

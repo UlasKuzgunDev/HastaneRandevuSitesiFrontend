@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Klinik E-Randevu Portalı kullanıcı giriş sayfası.">
     <title>Giriş Yap</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -97,6 +98,34 @@
             margin-bottom: 30px;
             margin-top: 20px;
             user-select: none;
+        }
+        @media (max-width: 768px) {
+            #anasayfa-link {
+                position: static;
+                display: block;
+                margin: 20px auto 0;
+                font-size: 18px;
+                width: 90%;
+                max-width: 320px;
+            }
+            #container {
+                width: 90%;
+                max-width: 400px;
+                margin: 24px auto;
+                transform: none;
+                padding: 0 12px;
+                box-sizing: border-box;
+            }
+            #container h1 {
+                padding: 24px 10px;
+            }
+            form {
+                width: 100%;
+            }
+            input {
+                box-sizing: border-box;
+                height: auto;
+            }
         }
     </style>
 </head>
