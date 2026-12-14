@@ -29,7 +29,7 @@ var ornekdoktorlar = [
     {
         id: 1,
         unvan: "Uzm. Dr.",
-        adsoyad: "Ayşe Demir",
+        adsoyad: "Ad Soyad",
         sube: "Merkez Şube",
         birim: "Dahiliye",
         ilgialanlari: "Diyabet takibi, hipertansiyon, tiroid hastalıkları, genel sağlık taraması",
@@ -39,7 +39,7 @@ var ornekdoktorlar = [
     {
         id: 2,
         unvan: "Uzm. Dr.",
-        adsoyad: "Mehmet Kaya",
+        adsoyad: "Ad Soyad",
         sube: "Batı Şubesi",
         birim: "Dahiliye",
         ilgialanlari: "Mide rahatsızlıkları, vitamin eksiklikleri, kansızlık, metabolik sendrom",
@@ -49,7 +49,7 @@ var ornekdoktorlar = [
     {
         id: 3,
         unvan: "Doç. Dr.",
-        adsoyad: "Hakan Yıldız",
+        adsoyad: "Ad Soyad",
         sube: "Merkez Şube",
         birim: "Kardiyoloji",
         ilgialanlari: "Ritim bozuklukları, kalp damar hastalıkları, efor testi, tansiyon kontrolü",
@@ -59,7 +59,7 @@ var ornekdoktorlar = [
     {
         id: 4,
         unvan: "Uzm. Dr.",
-        adsoyad: "Elif Şahin",
+        adsoyad: "Ad Soyad",
         sube: "Batı Şubesi",
         birim: "Kardiyoloji",
         ilgialanlari: "Hipertansiyon, kalp yetmezliği takibi, kolesterol yönetimi, göğüs ağrısı",
@@ -69,7 +69,7 @@ var ornekdoktorlar = [
     {
         id: 5,
         unvan: "Op. Dr.",
-        adsoyad: "Serkan Aydın",
+        adsoyad: "Ad Soyad",
         sube: "Merkez Şube",
         birim: "Göz Hastalıkları",
         ilgialanlari: "Katarakt, göz tansiyonu, miyop, astigmat, göz kuruluğu",
@@ -79,7 +79,7 @@ var ornekdoktorlar = [
     {
         id: 6,
         unvan: "Op. Dr.",
-        adsoyad: "Zeynep Arslan",
+        adsoyad: "Ad Soyad",
         sube: "Batı Şubesi",
         birim: "Göz Hastalıkları",
         ilgialanlari: "Retina takibi, alerjik göz hastalıkları, şaşılık, kontakt lens muayenesi",
@@ -89,7 +89,7 @@ var ornekdoktorlar = [
     {
         id: 7,
         unvan: "Op. Dr.",
-        adsoyad: "Murat Çelik",
+        adsoyad: "Ad Soyad",
         sube: "Merkez Şube",
         birim: "Ortopedi",
         ilgialanlari: "Diz ağrısı, menisküs, spor yaralanmaları, omuz sıkışması, kırık takibi",
@@ -99,7 +99,7 @@ var ornekdoktorlar = [
     {
         id: 8,
         unvan: "Doç. Dr.",
-        adsoyad: "Burak Öztürk",
+        adsoyad: "Ad Soyad",
         sube: "Batı Şubesi",
         birim: "Ortopedi",
         ilgialanlari: "Bel ve boyun ağrıları, eklem kireçlenmesi, ayak bileği burkulmaları, skolyoz",
@@ -109,7 +109,7 @@ var ornekdoktorlar = [
     {
         id: 9,
         unvan: "Uzm. Dr.",
-        adsoyad: "Selin Koç",
+        adsoyad: "Ad Soyad",
         sube: "Merkez Şube",
         birim: "Nöroloji",
         ilgialanlari: "Migren, baş ağrısı, baş dönmesi, uyku bozuklukları, sinir sıkışması",
@@ -119,7 +119,7 @@ var ornekdoktorlar = [
     {
         id: 10,
         unvan: "Prof. Dr.",
-        adsoyad: "Ahmet Erdem",
+        adsoyad: "Ad Soyad",
         sube: "Batı Şubesi",
         birim: "Nöroloji",
         ilgialanlari: "Unutkanlık, epilepsi takibi, el titremesi, denge kaybı, uyuşma",
