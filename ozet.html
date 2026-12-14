@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Randevu onay bilgileri ve randevu özet fişi.">
+    <title>Randevu Özet Fişi - Klinik E-Randevu Portalı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="kapsayici">
+            <a href="index.html" class="klinikadi">Klinik E-Randevu Portalı</a>
+            <nav id="ustmenu">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="doktorlar.html">Randevu Al</a>
+                <a href="girisyap.html" class="buton">Giriş Yap</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <ol class="adimlar">
+            <li class="tamam"><span>1</span> Branş &amp; Doktor</li>
+            <li class="tamam"><span>2</span> Tarih &amp; Saat</li>
+            <li class="tamam"><span>3</span> Kimlik ve İletişim</li>
+            <li class="tamam"><span>4</span> Onay ve Özet Fişi</li>
+        </ol>
+
+        <section class="ozetfis" id="ozetfis">
+            <div class="fisust">
+                <span>Randevu Onaylandı</span>
+                <h1>Randevu Özet Fişi</h1>
+                <p>Klinik E-Randevu Portalı - Randevu Kodu: <strong id="fisustkod"></strong></p>
+            </div>
+
+            <div class="fisgovde">
+                <div class="fissatir">
+                    <span>Randevu Kodu</span>
+                    <strong id="fiskod"></strong>
+                </div>
+                <div class="fissatir">
+                    <span>Şube</span>
+                    <strong id="fissube"></strong>
+                </div>
+                <div class="fissatir">
+                    <span>Poliklinik</span>
+                    <strong id="fisbirim"></strong>
+                </div>
+                <div class="fissatir">
+                    <span>Hekim</span>
+                    <strong id="fisdoktor"></strong>
+                </div>
+                <div class="fissatir">
+                    <span>Tarih ve Saat</span>
+                    <strong id="fistarihsaat"></strong>
+                </div>
+                <div class="fissatir">
+                    <span>Hasta Ad Soyad</span>
+                    <strong id="fisadsoyad"></strong>
+                </div>
+                <div class="fissatir">
+                    <span>T.C. Kimlik No</span>
+                    <strong id="fistcno"></strong>
+                </div>
+                <div class="fissatir">
+                    <span>Telefon</span>
+                    <strong id="fistelefon"></strong>
+                </div>
+                <div class="fissatir">
+                    <span>E-posta</span>
+                    <strong id="fiseposta"></strong>
+                </div>
+            </div>
+
+            <div class="fisalt">
+                <p>Muayene saatinizden en az 15 dakika önce kimliğinizle danışmaya başvurun.</p>
+                <p>Örnek Mahallesi, Sağlık Caddesi No: 14, Merkez - 0 (000) 000 00 00</p>
+            </div>
+        </section>
+
+        <div class="fisbutonlar">
+            <a href="profil.html" class="buton">Randevularım</a>
+            <a href="index.html" class="buton ikincilbuton">Ana Sayfa</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="kapsayici">
+            <div>
+                <h3>Klinik E-Randevu Portalı</h3>
+                <p>Örnek Mahallesi, Sağlık Caddesi No: 14, Merkez</p>
+                <p>Telefon: 0 (000) 000 00 00</p>
+                <p>E-posta: bilgi@klinikrandevu.example</p>
+            </div>
+            <div>
+                <h3>Çalışma Saatleri</h3>
+                <p>Hafta İçi: 08:30 - 18:00</p>
+                <p>Cumartesi: 09:00 - 14:00</p>
+                <p>Pazar: Kapalı</p>
+            </div>
+        </div>
+        <div class="altbilgi">
+            <p>2026 Klinik Randevu Portalı - Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

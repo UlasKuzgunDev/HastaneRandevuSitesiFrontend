@@ -130,14 +130,15 @@
     </style>
 </head>
 <body>
-    <a href="index.php" id="anasayfa-link"><i class="fa-solid fa-house" style="color: var(--color-primary-darker);"></i>Ana Sayfaya</a>
+    <a href="index.html" id="anasayfa-link"><i class="fa-solid fa-house" style="color: var(--color-primary-darker);"></i>Ana Sayfaya</a>
     <div id="container">
         <h1>Kayıt Ol</h1>
-            <form action="oturum.php" method="post">
+            <form id="kayitform">
                 <input id="isim" type="text" placeholder="Ad Soyad" name="adsoyad" required>
                 <input id="email" type="email" placeholder="Email" name="eposta" required>
                 <input id="sifre" type="password" placeholder="Şifre" name="sifre" required>
                 <input id="sifre-tekrar" type="password" placeholder="Şifre Tekrar" name="sifre-tekrar" required>
+                <p id="formhata" hidden></p>
                 <button type="submit">Kayıt Ol</button>
             </form>
             <p>Zaten bir hesabınız var mı?</p><a id="kaydol-link" href="girisyap.html">Giriş yap.</a>
@@ -146,5 +147,6 @@
                 <a href="#"><i class="fa-brands fa-facebook"></i></a>
             </div>
     </div>
+    <script src="js/script.js"></script>
 </body>
 </html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kullanıcı profil bilgileri ve alınan klinik randevuları.">
+    <title>Profilim - Klinik E-Randevu Portalı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="kapsayici">
+            <a href="index.html" class="klinikadi">Klinik E-Randevu Portalı</a>
+            <nav id="ustmenu">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="doktorlar.html">Randevu Al</a>
+                <a href="girisyap.html" class="buton">Giriş Yap</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="profilduzen" id="profilsayfa">
+            <section class="profilkarti">
+                <div class="avatar" id="profilavatar"></div>
+                <h1 id="profilad"></h1>
+                <p id="profileposta"></p>
+
+                <div class="profilozet">
+                    <span>Toplam Aktif Randevu</span>
+                    <strong id="profilsayi">0</strong>
+                </div>
+
+                <div class="profilbutonlar">
+                    <a href="doktorlar.html" class="buton">Yeni Randevu Al</a>
+                    <a href="#" id="profilcikis" class="buton ikincilbuton">Çıkış Yap</a>
+                </div>
+            </section>
+
+            <section class="randevularim">
+                <h2>Randevularım</h2>
+                <p>Aldığınız randevular aşağıda listelenir.</p>
+
+                <div class="boskutu" id="profilbos" hidden>
+                    <p>Aktif randevunuz bulunmuyor.</p>
+                    <a href="doktorlar.html" class="buton">Randevu Al</a>
+                </div>
+
+                <div class="randevulistesi" id="profilrandevular"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="kapsayici">
+            <div>
+                <h3>Klinik E-Randevu Portalı</h3>
+                <p>Örnek Mahallesi, Sağlık Caddesi No: 14, Merkez</p>
+                <p>Telefon: 0 (000) 000 00 00</p>
+                <p>E-posta: bilgi@klinikrandevu.example</p>
+            </div>
+            <div>
+                <h3>Çalışma Saatleri</h3>
+                <p>Hafta İçi: 08:30 - 18:00</p>
+                <p>Cumartesi: 09:00 - 14:00</p>
+                <p>Pazar: Kapalı</p>
+            </div>
+        </div>
+        <div class="altbilgi">
+            <p>2026 Klinik Randevu Portalı - Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,8 +1,23 @@
-<?php
-$sayfabasligi = "Ana Sayfa - Klinik E-Randevu Portalı";
-$sayfaaciklama = "Klinik E-Randevu Portalı ana sayfası, poliklinik bilgileri ve güncel klinik duyuruları.";
-include "parcalar/ust.php";
-?>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Klinik E-Randevu Portalı ana sayfası, poliklinik bilgileri ve güncel klinik duyuruları.">
+    <title>Ana Sayfa - Klinik E-Randevu Portalı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="kapsayici">
+            <a href="index.html" class="klinikadi">Klinik E-Randevu Portalı</a>
+            <nav id="ustmenu">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="doktorlar.html">Randevu Al</a>
+                <a href="girisyap.html" class="buton">Giriş Yap</a>
+            </nav>
+        </div>
+    </header>
 
     <main>
         <section class="tanitim">
@@ -13,7 +28,7 @@ include "parcalar/ust.php";
                     Uzman hekim kadromuzla poliklinik muayenelerinizi beklemeden planlayabilirsiniz.
                     Bölümünüzü ve doktorunuzu seçerek size uygun saate hemen randevu oluşturun.
                 </p>
-                <a href="doktorlar.php" class="buton">Randevu Al</a>
+                <a href="doktorlar.html" class="buton">Randevu Al</a>
             </div>
         </section>
 
@@ -59,7 +74,25 @@ include "parcalar/ust.php";
         </section>
     </main>
 
-<?php
-// alt bolumu dahil et
-include "parcalar/alt.php";
-?>
+    <footer>
+        <div class="kapsayici">
+            <div>
+                <h3>Klinik E-Randevu Portalı</h3>
+                <p>Örnek Mahallesi, Sağlık Caddesi No: 14, Merkez</p>
+                <p>Telefon: 0 (000) 000 00 00</p>
+                <p>E-posta: bilgi@klinikrandevu.example</p>
+            </div>
+            <div>
+                <h3>Çalışma Saatleri</h3>
+                <p>Hafta İçi: 08:30 - 18:00</p>
+                <p>Cumartesi: 09:00 - 14:00</p>
+                <p>Pazar: Kapalı</p>
+            </div>
+        </div>
+        <div class="altbilgi">
+            <p>2026 Klinik Randevu Portalı - Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
