@@ -29,7 +29,7 @@ var ornekdoktorlar = [
     {
         id: 1,
         unvan: "Uzm. Dr.",
-        adsoyad: "Ad Soyad",
+        adsoyad: "Ayşe Demir",
         sube: "Merkez Şube",
         birim: "Dahiliye",
         ilgialanlari: "Diyabet takibi, hipertansiyon, tiroid hastalıkları, genel sağlık taraması",
@@ -39,7 +39,7 @@ var ornekdoktorlar = [
     {
         id: 2,
         unvan: "Uzm. Dr.",
-        adsoyad: "Ad Soyad",
+        adsoyad: "Mehmet Kaya",
         sube: "Batı Şubesi",
         birim: "Dahiliye",
         ilgialanlari: "Mide rahatsızlıkları, vitamin eksiklikleri, kansızlık, metabolik sendrom",
@@ -49,7 +49,7 @@ var ornekdoktorlar = [
     {
         id: 3,
         unvan: "Doç. Dr.",
-        adsoyad: "Ad Soyad",
+        adsoyad: "Hakan Yıldız",
         sube: "Merkez Şube",
         birim: "Kardiyoloji",
         ilgialanlari: "Ritim bozuklukları, kalp damar hastalıkları, efor testi, tansiyon kontrolü",
@@ -59,7 +59,7 @@ var ornekdoktorlar = [
     {
         id: 4,
         unvan: "Uzm. Dr.",
-        adsoyad: "Ad Soyad",
+        adsoyad: "Elif Şahin",
         sube: "Batı Şubesi",
         birim: "Kardiyoloji",
         ilgialanlari: "Hipertansiyon, kalp yetmezliği takibi, kolesterol yönetimi, göğüs ağrısı",
@@ -69,7 +69,7 @@ var ornekdoktorlar = [
     {
         id: 5,
         unvan: "Op. Dr.",
-        adsoyad: "Ad Soyad",
+        adsoyad: "Serkan Aydın",
         sube: "Merkez Şube",
         birim: "Göz Hastalıkları",
         ilgialanlari: "Katarakt, göz tansiyonu, miyop, astigmat, göz kuruluğu",
@@ -79,7 +79,7 @@ var ornekdoktorlar = [
     {
         id: 6,
         unvan: "Op. Dr.",
-        adsoyad: "Ad Soyad",
+        adsoyad: "Zeynep Arslan",
         sube: "Batı Şubesi",
         birim: "Göz Hastalıkları",
         ilgialanlari: "Retina takibi, alerjik göz hastalıkları, şaşılık, kontakt lens muayenesi",
@@ -89,7 +89,7 @@ var ornekdoktorlar = [
     {
         id: 7,
         unvan: "Op. Dr.",
-        adsoyad: "Ad Soyad",
+        adsoyad: "Murat Çelik",
         sube: "Merkez Şube",
         birim: "Ortopedi",
         ilgialanlari: "Diz ağrısı, menisküs, spor yaralanmaları, omuz sıkışması, kırık takibi",
@@ -99,7 +99,7 @@ var ornekdoktorlar = [
     {
         id: 8,
         unvan: "Doç. Dr.",
-        adsoyad: "Ad Soyad",
+        adsoyad: "Burak Öztürk",
         sube: "Batı Şubesi",
         birim: "Ortopedi",
         ilgialanlari: "Bel ve boyun ağrıları, eklem kireçlenmesi, ayak bileği burkulmaları, skolyoz",
@@ -109,7 +109,7 @@ var ornekdoktorlar = [
     {
         id: 9,
         unvan: "Uzm. Dr.",
-        adsoyad: "Ad Soyad",
+        adsoyad: "Selin Koç",
         sube: "Merkez Şube",
         birim: "Nöroloji",
         ilgialanlari: "Migren, baş ağrısı, baş dönmesi, uyku bozuklukları, sinir sıkışması",
@@ -119,7 +119,7 @@ var ornekdoktorlar = [
     {
         id: 10,
         unvan: "Prof. Dr.",
-        adsoyad: "Ad Soyad",
+        adsoyad: "Ahmet Erdem",
         sube: "Batı Şubesi",
         birim: "Nöroloji",
         ilgialanlari: "Unutkanlık, epilepsi takibi, el titremesi, denge kaybı, uyuşma",
@@ -128,10 +128,8 @@ var ornekdoktorlar = [
     }
 ];
 
-if (!localStorage.getItem("doktorlar")) {
-    localStorage.setItem("doktorlar", JSON.stringify(ornekdoktorlar));
-}
-var doktorlar = JSON.parse(localStorage.getItem("doktorlar"));
+localStorage.setItem("doktorlar", JSON.stringify(ornekdoktorlar));
+var doktorlar = ornekdoktorlar;
 
 function kullanicibul(eposta) {
     for (var i = 0; i < kullanicilar.length; i++) {

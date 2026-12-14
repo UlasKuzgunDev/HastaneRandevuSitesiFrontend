@@ -14,8 +14,8 @@ body {
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    background-color: #f5f7fb;
-    color: #1f2937;
+    background-color: #f4f5f7;
+    color: #222;
     line-height: 1.6;
 }
 #anasayfa-link {
@@ -39,8 +39,7 @@ select:focus {
 }
 header {
     background-color: var(--color-white);
-    border-bottom: 1px solid #e5e7eb;
-    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.06);
+    border-bottom: 1px solid #e2e2e2;
 }
 header .kapsayici {
     padding: 16px 24px;
@@ -61,7 +60,7 @@ header nav {
     gap: 20px;
 }
 header nav a {
-    color: #1f2937;
+    color: #222;
     text-decoration: none;
     font-size: 15px;
     font-weight: bold;
@@ -95,7 +94,7 @@ header nav span {
     border: 2px solid var(--color-primary-darker);
 }
 .ikincilbuton:hover {
-    background-color: #eff6ff;
+    background-color: #eef5ff;
     color: var(--color-primary-darker);
 }
 
@@ -114,7 +113,7 @@ main h2 {
 }
 main section > p {
     margin: 0 0 22px;
-    color: #4b5563;
+    color: #555;
     font-size: 15px;
 }
 
@@ -123,33 +122,22 @@ main section > p {
 .randevupanel,
 .hastaform,
 .profilkarti,
-.randevularim,
-.uyarikutu {
+.randevularim {
     background-color: var(--color-white);
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 26px;
-    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.06);
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    padding: 24px;
 }
 
 .tanitim {
-    background: linear-gradient(135deg, var(--color-primary-darker), var(--color-primary-dark));
+    background-color: var(--color-primary-dark);
     color: var(--color-white);
-    border-radius: 14px;
-    padding: 48px 40px;
-    box-shadow: 0 10px 24px rgba(30, 58, 138, 0.14);
+    border-bottom: 5px solid var(--color-accent);
+    border-radius: 8px;
+    padding: 40px;
 }
 .tanitim > div {
     max-width: 680px;
-}
-.tanitim span {
-    display: inline-block;
-    background-color: rgba(255, 255, 255, 0.16);
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 14px;
 }
 .tanitim h1 {
     margin: 0 0 14px;
@@ -159,13 +147,12 @@ main section > p {
 .tanitim p {
     margin: 0 0 26px;
     font-size: 16px;
-    color: #e5eefc;
+    color: #e3edfd;
 }
 .tanitim .buton {
     background-color: var(--color-white);
     color: var(--color-primary-darker);
-    padding: 14px 30px;
-    border-radius: 8px;
+    padding: 12px 26px;
     font-size: 16px;
 }
 .tanitim .buton:hover {
@@ -180,11 +167,9 @@ main section > p {
 }
 .kart {
     background-color: var(--color-white);
-    border: 1px solid #e5e7eb;
-    border-top: 4px solid var(--color-primary);
-    border-radius: 10px;
-    padding: 22px;
-    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.06);
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    padding: 20px;
 }
 .kart h3,
 .doktorust h3,
@@ -196,7 +181,7 @@ main section > p {
 .kart p {
     margin: 0;
     font-size: 14px;
-    color: #4b5563;
+    color: #555;
 }
 
 .duyurular,
@@ -209,9 +194,7 @@ main section > p {
 .duyuru {
     background-color: var(--color-white);
     border-left: 4px solid var(--color-primary-dark);
-    border-radius: 8px;
-    padding: 16px 20px;
-    box-shadow: 0 2px 10px rgba(30, 58, 138, 0.05);
+    padding: 14px 18px;
 }
 .duyuru span {
     display: inline-block;
@@ -223,7 +206,7 @@ main section > p {
 .duyuru p {
     margin: 0;
     font-size: 15px;
-    color: #1f2937;
+    color: #222;
 }
 
 .adimlar {
@@ -235,8 +218,8 @@ main section > p {
     gap: 12px;
 }
 .adimlar li {
-    background-color: #e5e7eb;
-    color: #4b5563;
+    background-color: #e2e2e2;
+    color: #555;
     border-radius: 10px;
     padding: 12px 14px;
     display: flex;
@@ -249,8 +232,8 @@ main section > p {
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background-color: #cbd5e1;
-    color: #1f2937;
+    background-color: #c8ced6;
+    color: #222;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -266,12 +249,12 @@ main section > p {
     color: var(--color-primary-darker);
 }
 .adimlar li.tamam {
-    background-color: #15803d;
+    background-color: #2e7d32;
     color: var(--color-white);
 }
 .adimlar li.tamam span {
     background-color: var(--color-white);
-    color: #15803d;
+    color: #2e7d32;
 }
 
 .filtreler h1,
@@ -290,7 +273,7 @@ main section > p {
     display: block;
     font-size: 14px;
     font-weight: bold;
-    color: #1f2937;
+    color: #222;
     margin-bottom: 6px;
 }
 .filtrealan select,
@@ -299,10 +282,10 @@ main section > p {
     width: 100%;
     box-sizing: border-box;
     padding: 10px 12px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #c8ced6;
     border-radius: 8px;
     font-size: 14px;
-    color: #1f2937;
+    color: #222;
     background-color: var(--color-white);
 }
 .filtrealan select:focus,
@@ -325,18 +308,15 @@ main section > p {
 }
 .doktorkarti {
     background-color: var(--color-white);
-    border: 2px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 22px;
+    border: 2px solid #e2e2e2;
+    border-radius: 8px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.06);
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 .doktorkarti:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgba(30, 58, 138, 0.14);
+    border-color: var(--color-primary);
 }
 .doktorkarti.secili {
     border-color: var(--color-primary-dark);
@@ -368,12 +348,12 @@ main section > p {
 .doktorust p {
     margin: 0;
     font-size: 13px;
-    color: #4b5563;
+    color: #555;
 }
 .doktorkarti > p {
     margin: 0;
     font-size: 14px;
-    color: #374151;
+    color: #333;
 }
 .doktorkarti .buton {
     margin-top: auto;
@@ -382,12 +362,12 @@ main section > p {
 #bosmesaj {
     margin-top: 24px;
     background-color: var(--color-white);
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2e2e2;
     border-radius: 10px;
     padding: 22px;
     text-align: center;
     font-weight: bold;
-    color: #4b5563;
+    color: #555;
 }
 
 .detayduzen {
@@ -420,7 +400,7 @@ main section > p {
 .doktorprofil > p {
     margin: 0 0 18px;
     font-size: 14px;
-    color: #374151;
+    color: #333;
 }
 .doktorprofil a {
     display: inline-block;
@@ -439,9 +419,9 @@ main section > p {
     gap: 10px;
 }
 .etiketler span {
-    background-color: #eff6ff;
+    background-color: #eef5ff;
     color: var(--color-primary-darker);
-    border: 1px solid #bfdbfe;
+    border: 1px solid #bcd6fb;
     border-radius: 20px;
     padding: 5px 12px;
     font-size: 13px;
@@ -463,13 +443,13 @@ main section > p {
     gap: 10px;
 }
 .gunkutu {
-    background-color: #f8fafc;
-    border: 2px solid #cbd5e1;
+    background-color: #f7f8fa;
+    border: 2px solid #c8ced6;
     border-radius: 10px;
     padding: 12px 8px;
     cursor: pointer;
     text-align: center;
-    color: #1f2937;
+    color: #222;
     font-family: inherit;
     transition: border-color 0.2s, background-color 0.2s;
 }
@@ -480,7 +460,7 @@ main section > p {
 .gunkutu span {
     display: block;
     font-size: 12px;
-    color: #4b5563;
+    color: #555;
     margin-top: 2px;
 }
 .gunkutu:hover {
@@ -493,7 +473,7 @@ main section > p {
     color: var(--color-white);
 }
 .gunkutu.aktif span {
-    color: #dbeafe;
+    color: #d7e6fd;
 }
 .saatbuton {
     background-color: var(--color-white);
@@ -508,19 +488,19 @@ main section > p {
     transition: background-color 0.2s, color 0.2s;
 }
 .saatbuton:hover {
-    background-color: #eff6ff;
+    background-color: #eef5ff;
 }
 .saatbuton:disabled {
-    background-color: #e5e7eb;
-    border-color: #d1d5db;
-    color: #4b5563;
+    background-color: #e2e2e2;
+    border-color: #ccc;
+    color: #555;
     cursor: not-allowed;
     text-decoration: line-through;
 }
 #secimbilgi {
     margin: 20px 0 0;
     padding: 12px 14px;
-    background-color: #eff6ff;
+    background-color: #eef5ff;
     border-left: 4px solid var(--color-primary-dark);
     border-radius: 6px;
     font-size: 14px;
@@ -532,7 +512,7 @@ main section > p {
     margin-top: 24px;
 }
 .hastaform fieldset {
-    border: 1px solid #cbd5e1;
+    border: 1px solid #c8ced6;
     border-radius: 10px;
     padding: 20px;
     margin: 0;
@@ -558,44 +538,32 @@ main section > p {
 #formhata {
     margin: 0 0 14px;
     padding: 10px 14px;
-    background-color: #fee2e2;
-    border: 1px solid #fca5a5;
+    background-color: #fdecea;
+    border: 1px solid #f1a9a0;
     border-radius: 8px;
-    color: #991b1b;
+    color: #a12020;
     font-size: 14px;
     font-weight: bold;
 }
 
-.uyarikutu {
-    max-width: 560px;
-    margin: 0 auto;
-    text-align: center;
-    border-left: 5px solid #dc2626;
-}
-.uyarikutu h1 {
-    margin: 0 0 8px;
-    font-size: 24px;
-    color: #991b1b;
-}
 .ozetfis {
     max-width: 660px;
     margin: 0 auto;
     background-color: var(--color-white);
     border: 2px dashed var(--color-primary-dark);
-    border-radius: 14px;
+    border-radius: 8px;
     padding: 30px;
     box-sizing: border-box;
-    box-shadow: 0 8px 22px rgba(30, 58, 138, 0.08);
 }
 .fisust {
     text-align: center;
     padding-bottom: 20px;
-    border-bottom: 2px dashed #cbd5e1;
+    border-bottom: 2px dashed #c8ced6;
 }
 .fisust span {
     display: inline-block;
-    background-color: #dcfce7;
-    color: #166534;
+    background-color: #e3f2e4;
+    color: #1e5e22;
     padding: 5px 14px;
     border-radius: 20px;
     font-size: 13px;
@@ -605,7 +573,7 @@ main section > p {
 .fisust p {
     margin: 0;
     font-size: 14px;
-    color: #4b5563;
+    color: #555;
 }
 .fisgovde {
     padding: 18px 0;
@@ -616,29 +584,29 @@ main section > p {
     align-items: center;
     gap: 16px;
     padding: 10px 0;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e2e2e2;
     font-size: 15px;
 }
 .fissatir:last-child {
     border-bottom: none;
 }
 .fissatir span {
-    color: #4b5563;
+    color: #555;
 }
 .fissatir strong {
-    color: #1f2937;
+    color: #222;
     text-align: right;
     word-break: break-word;
 }
 .fisalt {
     padding-top: 18px;
-    border-top: 2px dashed #cbd5e1;
+    border-top: 2px dashed #c8ced6;
     text-align: center;
 }
 .fisalt p {
     margin: 4px 0;
     font-size: 13px;
-    color: #4b5563;
+    color: #555;
 }
 .fisbutonlar {
     max-width: 660px;
@@ -661,12 +629,12 @@ main section > p {
 .profilkarti > p {
     margin: 0 0 20px;
     font-size: 14px;
-    color: #4b5563;
+    color: #555;
     word-break: break-word;
 }
 .profilozet {
-    background-color: #eff6ff;
-    border: 1px solid #bfdbfe;
+    background-color: #eef5ff;
+    border: 1px solid #bcd6fb;
     border-radius: 10px;
     padding: 14px;
     margin-bottom: 20px;
@@ -674,7 +642,7 @@ main section > p {
 .profilozet span {
     display: block;
     font-size: 13px;
-    color: #4b5563;
+    color: #555;
 }
 .profilozet strong {
     display: block;
@@ -690,8 +658,8 @@ main section > p {
     text-align: center;
 }
 .boskutu {
-    background-color: #f8fafc;
-    border: 1px dashed #cbd5e1;
+    background-color: #f7f8fa;
+    border: 1px dashed #c8ced6;
     border-radius: 10px;
     padding: 28px 20px;
     text-align: center;
@@ -699,14 +667,14 @@ main section > p {
 .boskutu p {
     margin: 0 0 16px;
     font-size: 15px;
-    color: #4b5563;
+    color: #555;
 }
 .randevukarti {
-    border: 1px solid #cbd5e1;
+    border: 1px solid #c8ced6;
     border-left: 5px solid var(--color-primary-dark);
     border-radius: 10px;
     padding: 18px 20px;
-    background-color: #f8fafc;
+    background-color: #f7f8fa;
 }
 .randevuust {
     display: flex;
@@ -731,10 +699,10 @@ main section > p {
 .randevukarti p {
     margin: 0 0 14px;
     font-size: 14px;
-    color: #4b5563;
+    color: #555;
 }
 .iptalbuton {
-    background-color: #dc2626;
+    background-color: #c62828;
     color: var(--color-white);
     border: none;
     border-radius: 6px;
@@ -745,7 +713,7 @@ main section > p {
     font-family: inherit;
 }
 .iptalbuton:hover {
-    background-color: #991b1b;
+    background-color: #a12020;
 }
 
 footer {
@@ -766,7 +734,7 @@ footer h3 {
 footer p {
     margin: 4px 0;
     font-size: 14px;
-    color: #dbeafe;
+    color: #d7e6fd;
 }
 .altbilgi {
     border-top: 1px solid rgba(255, 255, 255, 0.16);
@@ -776,7 +744,7 @@ footer p {
 .altbilgi p {
     margin: 0;
     font-size: 13px;
-    color: #dbeafe;
+    color: #d7e6fd;
 }
 
 @media (max-width: 900px) {
@@ -843,8 +811,7 @@ footer p {
     .hastaform,
     .ozetfis,
     .profilkarti,
-    .randevularim,
-    .uyarikutu {
+    .randevularim {
         padding: 18px;
     }
     .hastaform fieldset {
