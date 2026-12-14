@@ -12,7 +12,7 @@ Ege Üniversitesi Tire Kutsan MYO Web Editörü dersi final projesi. Özel bir h
 - **HTML5:** Semantik etiket yapısı ve tarayıcı tabanlı form doğrulamaları
 - **CSS3 / Modern CSS Modülleri:** Flexbox, Grid, medya sorguları (responsive tasarım) ve geçiş efektleri
 - **JavaScript:** Canlı arama/filtreleme, takvim ve saat seçimi etkileşimleri, form kontrolleri
-- **PHP:** Sayfa parçalarının (`header`/`footer`) yönetimi, oturum (`$_SESSION`) işlemleri ve randevu kaydı
+- **localStorage:** Kullanıcılar, oturum, doktorlar ve randevular tarayıcıda örnek bir veritabanı gibi tutulur; kayıt ve giriş kontrolleri buradaki verilerle yapılır
 
 ## Proje Akışı ve Sayfalar
 
@@ -43,12 +43,12 @@ Randevu oluşturma süreci tek bir karmaşık forma yığılmak yerine 4 adıml�
 - **Mobil Uyumluluk:** Telefon, tablet ve masaüstü ekranlarda yatay taşma olmadan çalışan duyarlı (responsive) düzen.
 - **Semantik HTML5:** `div` yığınları yerine `header`, `nav`, `main`, `section`, `footer` ve formlarda `fieldset`, `legend`, `label` kullanımı.
 - **Renk Paleti ve Kontrast:** Sağlık sektörüne uygun koyu mavi/lacivert ana tonlar, ferah beyaz zemin ve yüksek kontrastlı koyu metinler.
-- **Erişilebilirlik ve Performans:** Görsellerde açıklayıcı `alt` metinleri, klavye ile gezinme desteği, optimize edilmiş görseller ve sade URL yapısı.
+- **Erişilebilirlik ve Performans:** Görsellerde açıklayıcı `alt` metinleri, klavye ile gezinme## Kurulum ve Çalıştırma
 
-## Kurulum ve Çalıştırma
+Proje yalnızca HTML, CSS ve JavaScript ile yazıldığı için sunucu kurulumu gerekmez:
 
-Proje PHP içerdiği için yerel sunucu (XAMPP) üzerinden çalıştırılır:
+1. Repoyu bilgisayarınıza klonlayın veya indirin.
+2. `index.html` dosyasını tarayıcıda açın (isteğe bağlı olarak VS Code Live Server gibi bir eklentiyle de çalıştırılabilir).
+3. Site ilk açıldığında kullanıcı adı `admin`, şifresi `admin` olan bir kullanıcı otomatik oluşturulur; bu bilgilerle giriş yapabilir veya yeni hesap oluşturabilirsiniz.
 
-1. Repoyu yerel sunucu klasörüne (`C:\xampp\htdocs\`) klonlayın.
-2. XAMPP Control Panel üzerinden **Apache** servisini başlatın.
-3. Tarayıcıdan `http://localhost/HastaneRandevuSitesiFrontend` adresine girin.
+Veriler tarayıcının localStorage alanında tutulur. Tarayıcı verileri temizlenirse kayıtlar silinir ve site ilk açılıştaki haline döner.

@@ -1,8 +1,155 @@
-// oturum ve localStorage verilerini oku
+var eskikullanicilar = JSON.parse(localStorage.getItem("kullanicilar") || "[]");
+var kullanicilar = [];
+var adminvar = false;
+for (var i = 0; i < eskikullanicilar.length; i++) {
+    var k = eskikullanicilar[i];
+    var kullaniciadi = k.eposta || k.kullaniciAdi;
+    if (!kullaniciadi) {
+        continue;
+    }
+    kullanicilar.push({
+        adsoyad: k.adsoyad || kullaniciadi.charAt(0).toUpperCase() + kullaniciadi.slice(1),
+        eposta: kullaniciadi,
+        sifre: k.sifre
+    });
+    if (kullaniciadi.toLowerCase() == "admin") {
+        adminvar = true;
+    }
+}
+if (!adminvar) {
+    kullanicilar.push({
+        adsoyad: "Admin",
+        eposta: "admin",
+        sifre: "admin"
+    });
+}
+localStorage.setItem("kullanicilar", JSON.stringify(kullanicilar));
+
+var ornekdoktorlar = [
+    {
+        id: 1,
+        unvan: "Uzm. Dr.",
+        adsoyad: "Ad Soyad",
+        sube: "Merkez Şube",
+        birim: "Dahiliye",
+        ilgialanlari: "Diyabet takibi, hipertansiyon, tiroid hastalıkları, genel sağlık taraması",
+        ozgecmis: "İç hastalıkları alanında 11 yıldır kronik hastalık takibi ve koruyucu hekimlik üzerine çalışmaktadır.",
+        dolusaatler: ["09:30", "11:00", "14:00"]
+    },
+    {
+        id: 2,
+        unvan: "Uzm. Dr.",
+        adsoyad: "Ad Soyad",
+        sube: "Batı Şubesi",
+        birim: "Dahiliye",
+        ilgialanlari: "Mide rahatsızlıkları, vitamin eksiklikleri, kansızlık, metabolik sendrom",
+        ozgecmis: "Genel dahiliye ve sindirim sistemi şikayetlerinin tanı ve takibi konusunda deneyimlidir.",
+        dolusaatler: ["09:00", "10:30", "15:00"]
+    },
+    {
+        id: 3,
+        unvan: "Doç. Dr.",
+        adsoyad: "Ad Soyad",
+        sube: "Merkez Şube",
+        birim: "Kardiyoloji",
+        ilgialanlari: "Ritim bozuklukları, kalp damar hastalıkları, efor testi, tansiyon kontrolü",
+        ozgecmis: "Kardiyoloji polikliniğinde EKG değerlendirmesi ve kalp damar risk analizi yapmaktadır.",
+        dolusaatler: ["10:00", "11:30", "13:30", "15:30"]
+    },
+    {
+        id: 4,
+        unvan: "Uzm. Dr.",
+        adsoyad: "Ad Soyad",
+        sube: "Batı Şubesi",
+        birim: "Kardiyoloji",
+        ilgialanlari: "Hipertansiyon, kalp yetmezliği takibi, kolesterol yönetimi, göğüs ağrısı",
+        ozgecmis: "Kalp sağlığı taramaları ve kronik damar hastalıkları takibinde 9 yıllık tecrübeye sahiptir.",
+        dolusaatler: ["09:30", "13:30", "16:00"]
+    },
+    {
+        id: 5,
+        unvan: "Op. Dr.",
+        adsoyad: "Ad Soyad",
+        sube: "Merkez Şube",
+        birim: "Göz Hastalıkları",
+        ilgialanlari: "Katarakt, göz tansiyonu, miyop, astigmat, göz kuruluğu",
+        ozgecmis: "Kırma kusurları, göz tansiyonu ölçümü ve rutin göz muayeneleri üzerine uzmanlaşmıştır.",
+        dolusaatler: ["09:00", "11:00", "14:30"]
+    },
+    {
+        id: 6,
+        unvan: "Op. Dr.",
+        adsoyad: "Ad Soyad",
+        sube: "Batı Şubesi",
+        birim: "Göz Hastalıkları",
+        ilgialanlari: "Retina takibi, alerjik göz hastalıkları, şaşılık, kontakt lens muayenesi",
+        ozgecmis: "Çocuk ve yetişkin göz muayeneleri ile ön segment hastalıkları tedavisini yürütmektedir.",
+        dolusaatler: ["10:00", "14:00", "15:30"]
+    },
+    {
+        id: 7,
+        unvan: "Op. Dr.",
+        adsoyad: "Ad Soyad",
+        sube: "Merkez Şube",
+        birim: "Ortopedi",
+        ilgialanlari: "Diz ağrısı, menisküs, spor yaralanmaları, omuz sıkışması, kırık takibi",
+        ozgecmis: "Kas-iskelet sistemi yaralanmaları ve eklem ağrıları üzerine 12 yıldır hizmet vermektedir.",
+        dolusaatler: ["09:30", "10:30", "15:00"]
+    },
+    {
+        id: 8,
+        unvan: "Doç. Dr.",
+        adsoyad: "Ad Soyad",
+        sube: "Batı Şubesi",
+        birim: "Ortopedi",
+        ilgialanlari: "Bel ve boyun ağrıları, eklem kireçlenmesi, ayak bileği burkulmaları, skolyoz",
+        ozgecmis: "Omurga sağlığı ve eklem rahatsızlıklarında cerrahi dışı takip ve tedavi planlamaktadır.",
+        dolusaatler: ["11:00", "13:30", "16:00"]
+    },
+    {
+        id: 9,
+        unvan: "Uzm. Dr.",
+        adsoyad: "Ad Soyad",
+        sube: "Merkez Şube",
+        birim: "Nöroloji",
+        ilgialanlari: "Migren, baş ağrısı, baş dönmesi, uyku bozuklukları, sinir sıkışması",
+        ozgecmis: "Baş ağrısı çeşitleri ve periferik sinir sistemi hastalıkları alanında poliklinik hizmeti sunmaktadır.",
+        dolusaatler: ["09:00", "11:30", "14:30"]
+    },
+    {
+        id: 10,
+        unvan: "Prof. Dr.",
+        adsoyad: "Ad Soyad",
+        sube: "Batı Şubesi",
+        birim: "Nöroloji",
+        ilgialanlari: "Unutkanlık, epilepsi takibi, el titremesi, denge kaybı, uyuşma",
+        ozgecmis: "Hareket bozuklukları ve bellek şikayetlerinin tanı süreçlerinde uzun yıllar görev yapmıştır.",
+        dolusaatler: ["10:00", "14:00", "16:00"]
+    }
+];
+
+if (!localStorage.getItem("doktorlar")) {
+    localStorage.setItem("doktorlar", JSON.stringify(ornekdoktorlar));
+}
+var doktorlar = JSON.parse(localStorage.getItem("doktorlar"));
+
+function kullanicibul(eposta) {
+    for (var i = 0; i < kullanicilar.length; i++) {
+        if (kullanicilar[i].eposta.toLowerCase() == eposta.toLowerCase()) {
+            return kullanicilar[i];
+        }
+    }
+    return null;
+}
+
 var kullanicimetin = localStorage.getItem("kullanici");
 var kullanici = null;
 if (kullanicimetin) {
     kullanici = JSON.parse(kullanicimetin);
+    if (!kullanici || !kullanici.eposta || !kullanicibul(kullanici.eposta)) {
+        localStorage.removeItem("kullanici");
+        kullanici = null;
+    }
 }
 
 var randevumetin = localStorage.getItem("randevular");
@@ -59,24 +206,33 @@ if (ustmenu && kullanici) {
 }
 
 var girisform = document.getElementById("girisform");
+var kayitform = document.getElementById("kayitform");
+if (kullanici && (girisform || kayitform)) {
+    window.location.href = "index.html";
+}
+
 if (girisform) {
     girisform.addEventListener("submit", function (olay) {
         olay.preventDefault();
         var eposta = document.getElementById("email").value.trim();
-        if (eposta == "") {
+        var sifre = document.getElementById("sifre").value;
+        var formhata = document.getElementById("formhata");
+        var bulunankullanici = kullanicibul(eposta);
+
+        if (bulunankullanici == null || bulunankullanici.sifre != sifre) {
+            formhata.textContent = "Kullanıcı adı/e-posta veya şifre hatalı.";
+            formhata.hidden = false;
             return;
         }
-        var parca = eposta.split("@")[0];
-        var adsoyad = parca.charAt(0).toLocaleUpperCase("tr") + parca.slice(1);
+
         localStorage.setItem("kullanici", JSON.stringify({
-            adsoyad: adsoyad,
-            eposta: eposta
+            adsoyad: bulunankullanici.adsoyad,
+            eposta: bulunankullanici.eposta
         }));
         window.location.href = "index.html";
     });
 }
 
-var kayitform = document.getElementById("kayitform");
 if (kayitform) {
     kayitform.addEventListener("submit", function (olay) {
         olay.preventDefault();
@@ -92,6 +248,19 @@ if (kayitform) {
             return;
         }
 
+        if (kullanicibul(eposta) != null) {
+            formhata.textContent = "Bu kullanıcı adı/e-posta zaten kayıtlı.";
+            formhata.hidden = false;
+            return;
+        }
+
+        kullanicilar.push({
+            adsoyad: adsoyad,
+            eposta: eposta,
+            sifre: sifre
+        });
+        localStorage.setItem("kullanicilar", JSON.stringify(kullanicilar));
+
         localStorage.setItem("kullanici", JSON.stringify({
             adsoyad: adsoyad,
             eposta: eposta
@@ -101,12 +270,23 @@ if (kayitform) {
 }
 
 var doktorlistesi = document.getElementById("doktorlistesi");
-if (doktorlistesi && typeof doktorlar != "undefined") {
+if (doktorlistesi) {
     var subesecim = document.getElementById("subesecim");
     var birimsecim = document.getElementById("birimsecim");
     var aramakutusu = document.getElementById("aramakutusu");
     var sonucbilgi = document.getElementById("sonucbilgi");
     var bosmesaj = document.getElementById("bosmesaj");
+    var subeler = [];
+    var birimler = [];
+
+    for (var i = 0; i < doktorlar.length; i++) {
+        if (subeler.indexOf(doktorlar[i].sube) == -1) {
+            subeler.push(doktorlar[i].sube);
+        }
+        if (birimler.indexOf(doktorlar[i].birim) == -1) {
+            birimler.push(doktorlar[i].birim);
+        }
+    }
 
     for (var i = 0; i < subeler.length; i++) {
         var sopt = document.createElement("option");
@@ -191,9 +371,8 @@ if (doktorlistesi && typeof doktorlar != "undefined") {
     }
 }
 
-// doktor detay sayfasi: takvim, dolu saat kontrolu ve randevu kaydi
 var randevuform = document.getElementById("randevuform");
-if (randevuform && typeof doktorlar != "undefined") {
+if (randevuform) {
     var parametre = new URLSearchParams(window.location.search);
     var doktorid = parseInt(parametre.get("id"), 10);
     var secilendoktor = null;
@@ -231,9 +410,15 @@ if (randevuform && typeof doktorlar != "undefined") {
         var secimbilgi = document.getElementById("secimbilgi");
         var formhata = document.getElementById("formhata");
 
-        for (var i = 0; i < 5; i++) {
+        var eklenengun = 0;
+        var gunsayac = 0;
+        while (eklenengun < 5) {
             var tarih = new Date();
-            tarih.setDate(tarih.getDate() + i);
+            tarih.setDate(tarih.getDate() + gunsayac);
+            gunsayac = gunsayac + 1;
+            if (tarih.getDay() == 0) {
+                continue;
+            }
             var gunno = tarih.getDate();
             var ayno = tarih.getMonth() + 1;
             var gunyazi = "" + gunno;
@@ -249,13 +434,14 @@ if (randevuform && typeof doktorlar != "undefined") {
             var gbuton = document.createElement("button");
             gbuton.type = "button";
             gbuton.className = "gunkutu";
-            if (i == 0) {
+            if (eklenengun == 0) {
                 gbuton.className = "gunkutu aktif";
                 secilentarih.value = deger;
             }
             gbuton.setAttribute("data-tarih", deger);
             gbuton.innerHTML = "<strong>" + gunyazi + " " + ayadlari[tarih.getMonth()] + "</strong><span>" + gunadlari[tarih.getDay()] + "</span>";
             gunkutulari.appendChild(gbuton);
+            eklenengun = eklenengun + 1;
         }
 
         var sabahsaatleri = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30"];
@@ -286,6 +472,15 @@ if (randevuform && typeof doktorlar != "undefined") {
 
         function saatdolumu(tarihdeger, saatdeger) {
             if (secilendoktor.dolusaatler.indexOf(saatdeger) != -1) {
+                return true;
+            }
+            var tarihparca = tarihdeger.split(".");
+            var saatparca = saatdeger.split(":");
+            var randevuzamani = new Date(tarihparca[2], tarihparca[1] - 1, tarihparca[0], saatparca[0], saatparca[1]);
+            if (randevuzamani <= new Date()) {
+                return true;
+            }
+            if (randevuzamani.getDay() == 6 && saatdeger >= "14:00") {
                 return true;
             }
             for (var i = 0; i < randevular.length; i++) {
@@ -358,6 +553,12 @@ if (randevuform && typeof doktorlar != "undefined") {
         randevuform.addEventListener("submit", function (olay) {
             olay.preventDefault();
 
+            if (!kullanici) {
+                formhata.textContent = "Randevu almak için önce giriş yapmalısınız.";
+                formhata.hidden = false;
+                return;
+            }
+
             if (secilentarih.value == "" || secilensaat.value == "") {
                 formhata.textContent = "Lütfen bir saat seçin.";
                 formhata.hidden = false;
@@ -378,7 +579,17 @@ if (randevuform && typeof doktorlar != "undefined") {
                 return;
             }
 
-            var randevukodu = "KRP-" + (Math.floor(Math.random() * 9000) + 1000);
+            var randevukodu = "";
+            var kodvar = true;
+            while (kodvar) {
+                randevukodu = "KRP-" + (Math.floor(Math.random() * 9000) + 1000);
+                kodvar = false;
+                for (var i = 0; i < randevular.length; i++) {
+                    if (randevular[i].kod == randevukodu) {
+                        kodvar = true;
+                    }
+                }
+            }
             var yenirandevu = {
                 kod: randevukodu,
                 doktorid: secilendoktor.id,
@@ -390,7 +601,8 @@ if (randevuform && typeof doktorlar != "undefined") {
                 adsoyad: document.getElementById("adsoyad").value.trim(),
                 tcno: tcdeger,
                 telefon: document.getElementById("telefon").value.trim(),
-                eposta: document.getElementById("eposta").value.trim()
+                eposta: document.getElementById("eposta").value.trim(),
+                hesap: kullanici.eposta
             };
 
             randevular.push(yenirandevu);
@@ -447,7 +659,7 @@ if (profilsayfa) {
             var benimrandevularim = [];
 
             for (var i = 0; i < randevular.length; i++) {
-                if (randevular[i].eposta.toLowerCase() == kullanicieposta) {
+                if ((randevular[i].hesap || randevular[i].eposta).toLowerCase() == kullanicieposta) {
                     benimrandevularim.push(randevular[i]);
                 }
             }
@@ -490,7 +702,7 @@ if (profilsayfa) {
                     var silinecekkod = this.getAttribute("data-kod");
                     var yeniliste = [];
                     for (var k = 0; k < randevular.length; k++) {
-                        if (randevular[k].kod == silinecekkod && randevular[k].eposta.toLowerCase() == kullanicieposta) {
+                        if (randevular[k].kod == silinecekkod && (randevular[k].hesap || randevular[k].eposta).toLowerCase() == kullanicieposta) {
                             continue;
                         }
                         yeniliste.push(randevular[k]);

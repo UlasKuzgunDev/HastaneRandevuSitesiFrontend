@@ -226,7 +226,6 @@ main section > p {
     color: #1f2937;
 }
 
-/* surec cubugu, doktorlar, detay, ozet ve profil */
 .adimlar {
     list-style: none;
     padding: 0;
@@ -780,7 +779,6 @@ footer p {
     color: #dbeafe;
 }
 
-/* mobil uyumluluk */
 @media (max-width: 900px) {
     .kartlar,
     .adimlar,
