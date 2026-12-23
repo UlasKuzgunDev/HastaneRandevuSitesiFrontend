@@ -49,10 +49,22 @@ header .kapsayici {
     gap: 16px;
 }
 .klinikadi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-size: 22px;
     font-weight: bold;
     color: var(--color-primary-darker);
     text-decoration: none;
+}
+.klinikadi .logo {
+    width: 35px;
+    height: 42px;
+}
+@media (min-width: 1280px) {
+    .klinikadi .logo {
+        margin-left: -47px;
+    }
 }
 header nav {
     display: flex;
