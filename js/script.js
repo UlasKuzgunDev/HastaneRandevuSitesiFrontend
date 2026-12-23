@@ -156,13 +156,34 @@ if (randevumetin) {
     randevular = JSON.parse(randevumetin);
 }
 
-function cikisyap(olay) {
-    if (olay) {
-        olay.preventDefault();
-    }
+function cikisyap() {
     localStorage.removeItem("kullanici");
     window.location.href = "index.html";
 }
+
+// jQuery uygulaması 1: gizli çıkış onay mesajını göster / gizle
+function cikissor(olay) {
+    olay.preventDefault();
+    $("#cikissoru").stop(true, true).fadeIn(200);
+    $("#cikishayir").trigger("focus");
+}
+
+function cikissorukapat() {
+    $("#cikissoru").stop(true, true).fadeOut(200);
+}
+
+$("#cikisevet").on("click", cikisyap);
+$("#cikishayir").on("click", cikissorukapat);
+$("#cikissoru").on("click", function (olay) {
+    if (olay.target == this) {
+        cikissorukapat();
+    }
+});
+$(document).on("keydown", function (olay) {
+    if (olay.key == "Escape") {
+        cikissorukapat();
+    }
+});
 
 function basharfuret(adsoyad) {
     var parcalar = adsoyad.trim().split(" ");
@@ -199,7 +220,7 @@ if (ustmenu && kullanici) {
     cikislink.href = "#";
     cikislink.className = "buton";
     cikislink.textContent = "Çıkış";
-    cikislink.addEventListener("click", cikisyap);
+    cikislink.addEventListener("click", cikissor);
     ustmenu.appendChild(cikislink);
 }
 
@@ -395,9 +416,10 @@ if (randevuform) {
         var ilgiler = secilendoktor.ilgialanlari.split(",");
         var ilgikutu = document.getElementById("doktorilgiler");
         for (var i = 0; i < ilgiler.length; i++) {
-            var etiket = document.createElement("span");
-            etiket.textContent = ilgiler[i].trim();
-            ilgikutu.appendChild(etiket);
+            var ilgimadde = document.createElement("li");
+            var ilgi = ilgiler[i].trim();
+            ilgimadde.textContent = ilgi.charAt(0).toLocaleUpperCase("tr") + ilgi.slice(1);
+            ilgikutu.appendChild(ilgimadde);
         }
 
         var gunadlari = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
@@ -647,7 +669,7 @@ if (profilsayfa) {
         document.getElementById("profilavatar").textContent = basharfuret(kullanici.adsoyad);
         document.getElementById("profilad").textContent = kullanici.adsoyad;
         document.getElementById("profileposta").textContent = kullanici.eposta;
-        document.getElementById("profilcikis").addEventListener("click", cikisyap);
+        document.getElementById("profilcikis").addEventListener("click", cikissor);
 
         function profilrandevuyaz() {
             var liste = document.getElementById("profilrandevular");
@@ -707,7 +729,10 @@ if (profilsayfa) {
                     }
                     randevular = yeniliste;
                     localStorage.setItem("randevular", JSON.stringify(randevular));
-                    profilrandevuyaz();
+
+                    // jQuery uygulaması 2: iptal edilen randevu kartını kayarak kapat
+                    this.disabled = true;
+                    $(this).closest(".randevukarti").slideUp(300, profilrandevuyaz);
                 });
 
                 kart.appendChild(ust);

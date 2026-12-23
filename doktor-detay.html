@@ -40,7 +40,7 @@
                 </div>
 
                 <h2>İlgi Alanları</h2>
-                <div class="etiketler" id="doktorilgiler"></div>
+                <ul class="ilgilistesi" id="doktorilgiler"></ul>
 
                 <h2>Hekim Özgeçmişi</h2>
                 <p id="doktorozgecmis"></p>
@@ -116,6 +116,16 @@
             <p>2026 Klinik Randevu Portalı - Tüm hakları saklıdır.</p>
         </div>
     </footer>
+    <div id="cikissoru">
+        <div class="cikiskutu" role="dialog" aria-modal="true" aria-labelledby="cikismesaj">
+            <p id="cikismesaj">Çıkış yapmak istediğinize emin misiniz?</p>
+            <div class="cikisbutonlar">
+                <button type="button" id="cikisevet" class="buton">Evet, Çıkış Yap</button>
+                <button type="button" id="cikishayir" class="buton ikincilbuton">Vazgeç</button>
+            </div>
+        </div>
+    </div>
+
     <script src="js/script.js"></script>
 </body>
 </html>
