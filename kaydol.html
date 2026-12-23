@@ -23,9 +23,22 @@
             line-height: 50px;
             border-radius: 10px;
         }
+        #girislogo {
+            width: 91px;
+            height: 110px;
+        }
+        #girisbaslik {
+            margin: 8px 0 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--color-primary-dark);
+            text-align: center;
+            user-select: none;
+        }
         #container h1 {
             color: var(--color-primary-darker);
-            padding: 40px;
+            padding: 4px 40px 14px;
+            margin: 0;
             user-select: none;
         }
         #container {
@@ -39,7 +52,9 @@
             transform: translateX(-50%);
             margin-top: 7%;
             border-radius: 8px;
-            height: 700px;
+            min-height: 700px;
+            padding: 24px 0;
+            box-sizing: border-box;
         }
 
         form {
@@ -75,7 +90,7 @@
         button {
             width: 60%;
             padding: 10px;
-            margin: 20px 0;
+            margin: 14px 0;
             background-color: var(--color-primary);
             color: var(--color-white);
             border: none;
@@ -95,8 +110,8 @@
             justify-content: center;
             align-items: center;
             gap: 30px;
-            margin-bottom: 30px;
-            margin-top: 20px;
+            margin-bottom: 10px;
+            margin-top: 12px;
             user-select: none;
         }
         @media (max-width: 768px) {
@@ -117,7 +132,7 @@
                 box-sizing: border-box;
             }
             #container h1 {
-                padding: 24px 10px;
+                padding: 10px 10px 20px;
             }
             form {
                 width: 100%;
@@ -132,6 +147,8 @@
 <body>
     <a href="index.html" id="anasayfa-link"><i class="fa-solid fa-house" style="color: var(--color-primary-darker);"></i>Ana Sayfaya</a>
     <div id="container">
+        <img src="img/logo.svg" alt="Klinik E-Randevu Portalı" id="girislogo">
+        <p id="girisbaslik">Klinik E-Randevu Portalı</p>
         <h1>Kayıt Ol</h1>
             <form id="kayitform">
                 <input id="isim" type="text" placeholder="Ad Soyad" name="adsoyad" required>
